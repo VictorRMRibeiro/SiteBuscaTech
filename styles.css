@@ -545,6 +545,8 @@ html[data-theme="dark"] .hardware-consult-card{border-color:#3a6748;background:l
 .footer-star-copy strong{display:block;margin-top:4px;font:700 16px/1.35 'Manrope',Arial,sans-serif;letter-spacing:-.02em}
 .footer-star-copy p{margin-top:3px;color:#c5d5de;font-size:12px;line-height:1.5}
 @media(max-width:600px){.footer-star-promise{padding:22px 0}.footer-star-inner{align-items:flex-start;flex-direction:column;gap:11px}.footer-star-rating{font-size:22px;letter-spacing:4px}.footer-star-copy strong{font-size:15px}}
+.footer-legal{margin-top:18px;padding-top:15px;border-top:1px solid #e8eeeb}.footer-legal p{font-size:11px;line-height:1.6;color:var(--muted)}
+html[data-theme="dark"] .footer-legal{border-color:#31443e}html[data-theme="dark"] .footer-legal p{color:#aabbb2}
 /* Atalhos de atendimento próximos ao início da página. */
 .quick-services{padding:23px 0;background:#eef7f1;border-bottom:1px solid #dcebe1}
 .quick-services-inner{display:grid;grid-template-columns:minmax(180px,.55fr) minmax(0,1.45fr);align-items:center;gap:22px}
