@@ -545,3 +545,43 @@ html[data-theme="dark"] .hardware-consult-card{border-color:#3a6748;background:l
 .footer-star-copy strong{display:block;margin-top:4px;font:700 16px/1.35 'Manrope',Arial,sans-serif;letter-spacing:-.02em}
 .footer-star-copy p{margin-top:3px;color:#c5d5de;font-size:12px;line-height:1.5}
 @media(max-width:600px){.footer-star-promise{padding:22px 0}.footer-star-inner{align-items:flex-start;flex-direction:column;gap:11px}.footer-star-rating{font-size:22px;letter-spacing:4px}.footer-star-copy strong{font-size:15px}}
+/* Atalhos de atendimento próximos ao início da página. */
+.quick-services{padding:23px 0;background:#eef7f1;border-bottom:1px solid #dcebe1}
+.quick-services-inner{display:grid;grid-template-columns:minmax(180px,.55fr) minmax(0,1.45fr);align-items:center;gap:22px}
+.quick-services-heading span{display:block;color:#137442;font-size:9px;font-weight:800;letter-spacing:1.4px}
+.quick-services-heading strong{display:block;margin-top:4px;color:#143a2a;font:700 18px/1.3 'Manrope',Arial,sans-serif}
+.quick-service-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.quick-service-card{display:grid;align-content:start;gap:4px;min-width:0;min-height:96px;padding:13px 14px;border:1px solid #d8e8dd;border-radius:10px;background:#fff;transition:transform .16s,border-color .16s,box-shadow .16s}
+.quick-service-card:hover{transform:translateY(-2px);border-color:#8bcaa0;box-shadow:0 8px 18px rgba(16,71,41,.08)}
+.quick-service-card>span{color:#377553;font-size:8px;font-weight:800;letter-spacing:1px}
+.quick-service-card>strong{color:#163a2b;font:700 16px/1.25 'Manrope',Arial,sans-serif}
+.quick-service-card>strong small{font-size:10px;font-family:'DM Sans',Arial,sans-serif;font-weight:700;letter-spacing:0}
+.quick-service-card>small{color:#5e7266;font-size:10px;line-height:1.4}
+.quick-service-card>small b{color:#087c43;font-size:14px}
+html[data-theme="dark"] .quick-services{background:#101c16;border-color:#293d31}
+html[data-theme="dark"] .quick-services-heading span,html[data-theme="dark"] .quick-service-card>span{color:#90e4a7}
+html[data-theme="dark"] .quick-services-heading strong,html[data-theme="dark"] .quick-service-card>strong{color:#e8f3eb}
+html[data-theme="dark"] .quick-service-card{background:#17251d;border-color:#2b4234}
+html[data-theme="dark"] .quick-service-card>small{color:#b5c8ba}
+
+/* FAQ acessível e adaptada ao celular. */
+.faq-section{background:var(--paper)}
+.faq-section .section-heading .eyebrow{color:#087343}
+.faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.faq-item{min-width:0;border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden}
+.faq-item summary{position:relative;display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:62px;padding:16px 18px;list-style:none;color:var(--ink);font:700 14px/1.45 'Manrope',Arial,sans-serif;cursor:pointer}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';flex:0 0 25px;display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#e6f5eb;color:#087343;font:700 18px/1 'DM Sans',Arial,sans-serif}
+.faq-item[open] summary::after{content:'−'}
+.faq-item summary:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.faq-answer{padding:0 18px 17px;color:var(--muted);font-size:13px;line-height:1.7}
+.faq-answer p{margin:0}
+html[data-theme="dark"] .faq-section{background:#0d1713}
+html[data-theme="dark"] .faq-section .section-heading .eyebrow{color:#83eaa1}
+html[data-theme="dark"] .faq-item{background:#14211b;border-color:#2b4234}
+html[data-theme="dark"] .faq-item summary{color:#e5f1e8}
+html[data-theme="dark"] .faq-item summary::after{background:#1d3827;color:#8ee8a6}
+html[data-theme="dark"] .faq-answer{color:#b5c8ba}
+@media(max-width:1000px){.quick-services-inner{grid-template-columns:1fr;gap:13px}.quick-services-heading strong{font-size:16px}}
+@media(max-width:700px){.quick-service-links{grid-template-columns:1fr;gap:8px}.quick-service-card{min-height:0;padding:12px 14px}.faq-grid{grid-template-columns:1fr;gap:9px}.faq-item summary{min-height:56px;padding:14px 15px}.faq-answer{padding:0 15px 15px}}
+@media(prefers-reduced-motion:reduce){.quick-service-card{transition:none}.quick-service-card:hover{transform:none}}
