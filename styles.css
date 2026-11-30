@@ -536,3 +536,12 @@ html[data-theme="dark"] .hardware-consult-card{border-color:#3a6748;background:l
   .help-chat-launcher>span{display:none}
   .help-chat-short-label{display:block;font:700 12px 'Manrope',sans-serif;white-space:nowrap}
 }
+
+/* Faixa de compromisso em cinco estrelas no rodapé. */
+.footer-star-promise{padding:25px 0;background:linear-gradient(115deg,#08253b,#10434a);color:#fff}
+.footer-star-inner{display:flex;align-items:center;gap:22px}
+.footer-star-rating{color:#ffd36b;font-size:25px;letter-spacing:5px;line-height:1;white-space:nowrap}
+.footer-star-copy>span{display:block;color:#91edaa;font-size:9px;font-weight:800;letter-spacing:1.5px;line-height:1.4}
+.footer-star-copy strong{display:block;margin-top:4px;font:700 16px/1.35 'Manrope',Arial,sans-serif;letter-spacing:-.02em}
+.footer-star-copy p{margin-top:3px;color:#c5d5de;font-size:12px;line-height:1.5}
+@media(max-width:600px){.footer-star-promise{padding:22px 0}.footer-star-inner{align-items:flex-start;flex-direction:column;gap:11px}.footer-star-rating{font-size:22px;letter-spacing:4px}.footer-star-copy strong{font-size:15px}}
