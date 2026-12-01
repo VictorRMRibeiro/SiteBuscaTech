@@ -587,3 +587,6 @@ html[data-theme="dark"] .faq-answer{color:#b5c8ba}
 @media(max-width:1000px){.quick-services-inner{grid-template-columns:1fr;gap:13px}.quick-services-heading strong{font-size:16px}}
 @media(max-width:700px){.quick-service-links{grid-template-columns:1fr;gap:8px}.quick-service-card{min-height:0;padding:12px 14px}.faq-grid{grid-template-columns:1fr;gap:9px}.faq-item summary{min-height:56px;padding:14px 15px}.faq-answer{padding:0 15px 15px}}
 @media(prefers-reduced-motion:reduce){.quick-service-card{transition:none}.quick-service-card:hover{transform:none}}
+
+/* Centraliza o último cartão em telas intermediárias quando a quantidade é ímpar. */
+@media(min-width:701px) and (max-width:1000px){.service-grid>.service:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 9px);justify-self:center}}
