@@ -28,9 +28,6 @@ h1{font-size:clamp(44px,5.2vw,70px);letter-spacing:-.06em}
 .hero-photo-caption{position:absolute;z-index:2;left:27px;right:24px;bottom:43px;color:white;display:flex;flex-direction:column;gap:8px}
 .hero-photo-caption span{font-size:9px;font-weight:700;letter-spacing:1.5px;color:#b7e9c7}
 .hero-photo-caption strong{font:700 clamp(22px,2.4vw,30px)/1.2 'Manrope',sans-serif;letter-spacing:-.04em}
-.photo-credit{position:absolute;z-index:2;right:17px;bottom:14px;color:rgba(255,255,255,.72);font-size:9px}
-.photo-credit:hover{text-decoration:underline;color:white}
-.photo-credit span{margin-left:3px}
 .hero-float-card{position:absolute;right:0;bottom:0;display:flex;align-items:center;gap:12px;background:white;padding:15px 18px;border:1px solid #e5ece9;border-radius:12px;box-shadow:0 15px 36px rgba(1,18,30,.22)}
 .float-check{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#e5f8ec;color:#098c40;font-weight:800}
 .hero-float-card div{display:flex;flex-direction:column;gap:2px}
