@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Entenda como o chatbot da BuscaTech usa a IA, registra resumos de atendimento e protege os dados informados.">
+  <meta name="theme-color" content="#ffffff">
+  <script>(()=>{const preference=window.matchMedia('(prefers-color-scheme: dark)');const themeColor=document.querySelector('meta[name="theme-color"]');const apply=()=>{const dark=preference.matches;document.documentElement.dataset.theme=dark?'dark':'light';if(themeColor)themeColor.content=dark?'#0b1411':'#ffffff'};apply();if(preference.addEventListener)preference.addEventListener('change',apply);else preference.addListener(apply)})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=20261203-chat-privacy-3d">
+  <script src="analytics-config.js"></script><script src="analytics.js" defer></script>
+  <title>Privacidade do chatbot | BuscaTech</title>
+</head>
+<body>
+<a class="skip" href="#principal">Ir para o conteúdo</a>
+<header class="header"><div class="container nav"><a class="brand" href="./" aria-label="BuscaTech início">Busca<span>Tech</span><small>DF</small></a><a class="button compact" href="./">Voltar ao site <span aria-hidden="true">↗</span></a></div></header>
+<main class="privacy-page" id="principal">
+  <div class="container privacy-content">
+    <p class="eyebrow">TRANSPARÊNCIA E CUIDADO</p>
+    <h1>Privacidade no assistente BuscaTech</h1>
+    <p class="privacy-lead">Esta página explica o que o chatbot envia à inteligência artificial, quais informações podem ser salvas pela BuscaTech e por quanto tempo ficam no painel.</p>
+    <p class="privacy-updated">Atualizado em 3 de dezembro de 2026.</p>
+    <div class="privacy-summary"><span class="privacy-summary-icon" aria-hidden="true">✓</span><p><strong>Você decide em duas etapas.</strong> Pode recusar a IA e ainda receber orientação inicial; salvar o resumo do atendimento exige um consentimento separado.</p></div>
+    <section class="privacy-block" aria-labelledby="privacy-ai-title">
+      <span class="privacy-section-number">01</span><div><h2 id="privacy-ai-title">Conversa com a IA</h2><p>Somente se você aceitar, o tipo do equipamento e as mensagens sobre o problema são enviados ao Gemini, da Google, para gerar uma orientação inicial. Os campos separados de nome e bairro não são enviados; evite incluí-los no texto da conversa.</p><p>O aviso de consentimento informa que, no plano gratuito, as mensagens podem ser usadas pela Google para melhorar os serviços. A BuscaTech não grava a transcrição completa do chat no cadastro do atendimento. Não envie senhas, códigos de acesso, documentos, informações bancárias ou arquivos pessoais pelo chatbot.</p></div>
+    </section>
+    <section class="privacy-block" aria-labelledby="privacy-record-title">
+      <span class="privacy-section-number">02</span><div><h2 id="privacy-record-title">Resumo do atendimento</h2><p>Depois da conversa, perguntamos separadamente se você autoriza salvar um resumo para a equipe. Se aceitar, registramos nome, equipamento, relato do problema, modalidade, bairro e dia preferido para retirada quando informado, além do consentimento e das informações de andamento/orçamento necessárias à operação.</p><p>Esse registro não inclui seu telefone nem a transcrição completa. Os dados ficam no Supabase, protegidos contra leitura direta pelo público e disponíveis somente à conta autorizada da equipe. Você pode continuar sem salvar o resumo.</p></div>
+    </section>
+    <section class="privacy-block" aria-labelledby="privacy-retention-title">
+      <span class="privacy-section-number">03</span><div><h2 id="privacy-retention-title">Prazo e exclusão</h2><p>Enquanto o atendimento estiver em andamento, o resumo permanece no painel da equipe. Quando o pedido for marcado como devolvido ou cancelado, começa o prazo de 90 dias; depois disso, o registro é excluído automaticamente em uma rotina diária.</p><p>Se quiser pedir correção ou exclusão antes desse prazo, fale com a BuscaTech pelo <a href="https://wa.me/5561991533486?text=Quero%20fazer%20uma%20solicita%C3%A7%C3%A3o%20sobre%20meus%20dados%20do%20chatbot." target="_blank" rel="noopener noreferrer">WhatsApp</a>.</p></div>
+    </section>
+    <section class="privacy-block" aria-labelledby="privacy-analytics-title">
+      <span class="privacy-section-number">04</span><div><h2 id="privacy-analytics-title">Métricas de acesso</h2><p>O site pode usar Google Analytics 4 para medir visitas e uso geral das páginas quando a ferramenta estiver configurada. O texto da conversa e o resumo do atendimento não são enviados aos eventos de navegação.</p></div>
+    </section>
+    <a class="privacy-back-link" href="./">Voltar ao site <span aria-hidden="true">→</span></a>
+  </div>
+</main>
+<footer class="privacy-footer"><div class="container footer-inner"><a class="brand" href="./">Busca<span>Tech</span><small>DF</small></a><p>Assistência técnica de computadores no Distrito Federal.</p></div></footer>
+</body>
+</html>

@@ -173,7 +173,7 @@ Deno.serve(async (request) => {
 
     const { data: current, error: currentError } = await admin
       .from("chatbot_cases")
-      .select("id, quote_status")
+      .select("id, quote_status, service_status, closed_at")
       .eq("id", caseId)
       .maybeSingle();
     if (currentError) return json({ error: "Não foi possível abrir este atendimento." }, 503, origin);
@@ -189,11 +189,17 @@ Deno.serve(async (request) => {
       return json({ error: "Informe um valor de orçamento válido." }, 400, origin);
     }
 
+    const closingStatus = serviceStatus === "returned" || serviceStatus === "cancelled";
+    const wasAlreadyClosed = current.service_status === "returned" || current.service_status === "cancelled";
+    const closedAt = closingStatus
+      ? (wasAlreadyClosed && current.closed_at ? current.closed_at : new Date().toISOString())
+      : null;
     const update = {
       service_status: serviceStatus,
       quote_status: current.quote_status === "pending" ? "not_ready" : current.quote_status,
       quote_description: quoteDescription,
       quote_amount: quoteAmount,
+      closed_at: closedAt,
     };
     const { data: updated, error: updateError } = await admin
       .from("chatbot_cases")
@@ -212,13 +218,13 @@ Deno.serve(async (request) => {
     const row = {
       customer_name: boundedText(body.name, 80),
       device: boundedText(body.device, 80),
-      symptom: boundedText(body.symptom, 500),
+      symptom: redactLikelyContactDetails(boundedText(body.symptom, 500)),
       modality: boundedText(body.modality, 80),
       pickup_day: boundedText(body.pickupDay, 40) || null,
       neighborhood: boundedText(body.neighborhood, 100),
       ai_consent: body.aiConsent === true,
       consent_at: new Date().toISOString(),
-      privacy_notice_version: "2026-11-19-whatsapp-updates",
+      privacy_notice_version: "2026-12-03-retention-90d",
     };
     if (!row.customer_name || !row.device || !row.symptom || !row.modality || !row.neighborhood) {
       return json({ error: "Faltam informações para registrar o atendimento." }, 400, origin);

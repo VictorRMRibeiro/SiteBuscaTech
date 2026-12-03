@@ -624,3 +624,41 @@ html[data-theme="dark"] .footer-reviews-copy .eyebrow{color:#8ee6a6}
 html[data-theme="dark"] .footer-reviews-copy>p:not(.eyebrow){color:#adbbb2}
 html[data-theme="dark"] .footer-reviews-status{border-color:#3b5144;background:#1b2a21;color:#c0d2c6}
 @media(max-width:700px){.footer-reviews{padding:18px 0}.footer-reviews-inner{align-items:flex-start;flex-direction:column;gap:12px}.footer-reviews-copy h2{font-size:16px}.footer-reviews-copy>p:not(.eyebrow){font-size:12px}.footer-reviews-status{font-size:9px}}
+/* Interação 3D por cursor, limitada a ponteiro preciso e movimento reduzido. */
+.hero-3d-scene,.finder-3d-scene{transition:transform .16s ease-out}
+.hero-3d-scene::after,.finder-3d-scene::after{content:"";position:absolute;z-index:3;inset:0;pointer-events:none;background:radial-gradient(165px circle at var(--pointer-x,50%) var(--pointer-y,50%),rgba(93,236,142,.2),transparent 78%);opacity:0;transition:opacity .2s ease}
+.hero-3d-scene.is-pointer-active::after,.finder-3d-scene.is-pointer-active::after{opacity:1}
+.hero-3d-cursor-hint{position:absolute;z-index:4;top:19px;right:19px;display:none;align-items:center;gap:7px;padding:8px 10px;border:1px solid rgba(171,231,190,.22);border-radius:999px;background:rgba(5,25,40,.72);color:#d9f4e2;font-size:9px;font-weight:700;letter-spacing:.35px;backdrop-filter:blur(8px)}
+.hero-3d-cursor-hint>span{color:#70e89b;font-size:14px;line-height:1}
+.help-chat-privacy-link{display:inline-block;margin-top:4px;color:#178047;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.footer-privacy-link{font-size:12px;color:var(--muted)}
+@media(pointer:fine) and (hover:hover) and (min-width:701px){.hero-3d-cursor-hint{display:inline-flex}}
+@media(prefers-reduced-motion:reduce){.hero-3d-scene,.finder-3d-scene,.hero-3d-scene::after,.finder-3d-scene::after{transition:none}.hero-3d-cursor-hint{display:none}}
+html[data-theme="dark"] .help-chat-privacy-link{color:#8ce6a4}
+html[data-theme="dark"] .footer-privacy-link{color:#aabbb2}
+.privacy-page{min-height:calc(100vh - 160px);padding:52px 0 74px;background:var(--paper);color:var(--ink)}
+.privacy-content{max-width:900px}
+.privacy-content>.eyebrow{margin:0 0 11px;color:#16814a;font-size:10px}
+.privacy-content h1{max-width:760px;font-size:clamp(36px,5vw,56px)}
+.privacy-lead{max-width:760px;margin-top:16px;color:var(--muted);font-size:17px;line-height:1.65}
+.privacy-updated{margin-top:10px;color:#7b8b84;font-size:12px}
+.privacy-summary{display:flex;align-items:flex-start;gap:14px;margin:25px 0 30px;padding:18px 20px;border:1px solid #d5e8db;border-radius:12px;background:#fff;color:#456253}
+.privacy-summary-icon{display:grid;flex:0 0 30px;place-items:center;width:30px;height:30px;border-radius:50%;background:#e7f7eb;color:#167b42;font-weight:800}
+.privacy-summary p{font-size:14px;line-height:1.65}.privacy-summary strong{color:#173f2b}
+.privacy-block{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;padding:23px 0;border-top:1px solid #dfe7e2}
+.privacy-section-number{padding-top:4px;color:#16814a;font-size:11px;font-weight:800;letter-spacing:.7px}
+.privacy-block h2{margin:0 0 8px;font-size:22px;letter-spacing:-.03em}
+.privacy-block p{margin-top:8px;color:#51665a;font-size:14px;line-height:1.8}
+.privacy-block a{color:#087a42;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.privacy-back-link{display:inline-flex;align-items:center;gap:12px;margin-top:25px;color:#087a42;font-weight:700}
+.privacy-footer{border-top:1px solid #e2e9e5}
+html[data-theme="dark"] .privacy-page{background:#0d1713;color:#e3ece6}
+html[data-theme="dark"] .privacy-content>.eyebrow,html[data-theme="dark"] .privacy-section-number{color:#8ee6a6}
+html[data-theme="dark"] .privacy-lead,html[data-theme="dark"] .privacy-block p{color:#b5c8bb}
+html[data-theme="dark"] .privacy-updated{color:#92a399}
+html[data-theme="dark"] .privacy-summary{border-color:#355641;background:#14271c;color:#bdd4c3}
+html[data-theme="dark"] .privacy-summary-icon{background:#1b3b27;color:#83e9a0}
+html[data-theme="dark"] .privacy-summary strong{color:#cce8d2}
+html[data-theme="dark"] .privacy-block{border-color:#31443a}
+html[data-theme="dark"] .privacy-block a,html[data-theme="dark"] .privacy-back-link{color:#8ce6a4}
+@media(max-width:700px){.privacy-page{padding:36px 0 56px}.privacy-content h1{font-size:35px}.privacy-lead{font-size:15px}.privacy-summary{margin:20px 0;padding:15px}.privacy-block{grid-template-columns:28px minmax(0,1fr);gap:9px;padding:20px 0}.privacy-block h2{font-size:19px}.privacy-block p{font-size:13px;line-height:1.75}}

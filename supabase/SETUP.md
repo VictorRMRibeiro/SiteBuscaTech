@@ -4,7 +4,7 @@ O site público apresenta os serviços da BuscaTech e oferece o assistente de tr
 
 ## 1. Criar as tabelas
 
-No Supabase, abra **SQL Editor > New query** e execute primeiro migrations/20261118000100_chatbot_cases.sql. Depois execute migrations/20261119000100_service_order_tracking.sql para os campos de andamento e orçamento usados internamente pela área da equipe. A tabela fica protegida por RLS e não pode ser lida ou gravada diretamente pelo navegador.
+No Supabase, abra **SQL Editor > New query** e execute primeiro migrations/20261118000100_chatbot_cases.sql. Depois execute migrations/20261119000100_service_order_tracking.sql para os campos de andamento e orçamento usados internamente pela área da equipe. Em seguida, execute migrations/20261203000100_chatbot_case_retention.sql para ativar a exclusão automática 90 dias após o pedido ser marcado como devolvido ou cancelado. A migration agenda a rotina diária no Supabase Cron; pedidos já encerrados recebem 90 dias a partir da ativação. A tabela fica protegida por RLS e não pode ser lida ou gravada diretamente pelo navegador.
 
 Se o banco já recebeu a versão anterior, os campos e os códigos antigos de rastreio permanecem guardados no banco, mas o site e a Edge Function atuais não os mostram nem os consultam. Não execute comandos para apagar esses dados.
 
@@ -35,10 +35,17 @@ A página admin.html consulta os registros autorizados do chatbot e permite atua
 
 O painel lista até 250 atendimentos recentes. Ele não mantém uma linha do tempo das alterações.
 
+## Retenção e solicitações de exclusão
+
+- A tabela guarda o resumo do atendimento, não a transcrição completa do chatbot nem telefone.
+- Quando a equipe marca o serviço como devolvido ou cancelado, a Edge Function grava a data de encerramento. A rotina diária apaga o registro após 90 dias.
+- Depois de executar a migration, confira **Integrations > Cron** no Supabase e veja o job `buscatech-purge-closed-cases-90d` e suas execuções.
+- Para atender um pedido de exclusão antes do prazo, abra **Table Editor > public.chatbot_cases**, localize o registro correto e exclua somente essa linha. Confirme a identidade do atendimento antes de apagar.
+- Se `pg_cron` não estiver disponível ao executar a migration, habilite o módulo **Cron** em **Integrations** e execute a migration novamente.
 ## Como o assistente usa os dados
 
 - O cliente escolhe se quer conversar com a IA; só então o equipamento e as mensagens do problema são enviados ao Gemini.
 - Nome e bairro não são enviados ao Gemini.
-- O cliente escolhe separadamente se autoriza salvar o resumo na BuscaTech.
+- O cliente escolhe separadamente se autoriza salvar o resumo na BuscaTech. O aviso informa os campos guardados e a exclusão automática após 90 dias do encerramento.
 - O limite de uso da IA é de 200 chamadas por dia.
 - A tabela não guarda transcrição nem telefone; guarda o resumo autorizado com nome, equipamento, problema, modalidade e bairro.
