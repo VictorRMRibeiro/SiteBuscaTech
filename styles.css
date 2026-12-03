@@ -594,11 +594,21 @@ html[data-theme="dark"] .faq-answer{color:#b5c8ba}
 @media(max-width:700px){.service-art{height:145px;margin-bottom:16px}.service-art img{max-width:100%}}
 .diagnostic-art{height:122px;margin-bottom:14px}
 /* Aviso de privacidade dos serviços que tratam arquivos pessoais. */
-.service-privacy-note{display:flex;align-items:flex-start;gap:9px;margin:14px 0 0;padding:11px 12px;border:1px solid #d5e8db;border-radius:9px;background:#f4faf5;color:#456253;font-size:12px;line-height:1.55}
-.service-privacy-note>svg{flex:0 0 17px;width:17px;height:17px;margin-top:2px;fill:none;stroke:#15814c;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.service-privacy-note strong{color:#1f5736}
-.privacy-tip{display:block;margin-top:4px;color:#61786a;font-size:11px}
-html[data-theme="dark"] .service-privacy-note{background:#14271c;border-color:#355641;color:#bdd4c3}
-html[data-theme="dark"] .service-privacy-note strong{color:#87e8a0}
-html[data-theme="dark"] .privacy-tip{color:#a6c1ad}
 @media(max-width:700px){.service-privacy-note{gap:8px;margin-top:12px;padding:10px 11px;font-size:12px}.privacy-tip{font-size:11px}}
+/* Cartões com altura alinhada e aviso de privacidade fora da grade. */
+.service-grid{grid-auto-rows:1fr;align-items:stretch}
+.service-bottom{margin-top:auto}
+.file-privacy-banner{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:start;gap:14px;margin:20px 0 24px;padding:20px 22px;border:1px solid #d5e8db;border-radius:12px;background:#f4faf5;color:#456253}
+.file-privacy-icon{display:grid;place-items:center;width:40px;height:40px;border:1px solid #b6dfc3;border-radius:11px;background:#fff;color:#16824d}
+.file-privacy-icon svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.file-privacy-copy .eyebrow{margin:0 0 5px;color:#20814c;font-size:10px}
+.file-privacy-copy h3{margin:0 0 6px;color:#163b29;font-size:20px}
+.file-privacy-copy>p:not(.eyebrow){color:#456253;font-size:13px;line-height:1.65}
+.file-privacy-copy .file-privacy-tip{margin-top:5px;color:#61786a;font-size:11px}
+html[data-theme="dark"] .file-privacy-banner{border-color:#355641;background:#14271c;color:#bdd4c3}
+html[data-theme="dark"] .file-privacy-icon{border-color:#456d51;background:#1b3423;color:#87e8a0}
+html[data-theme="dark"] .file-privacy-copy .eyebrow{color:#87e8a0}
+html[data-theme="dark"] .file-privacy-copy h3{color:#d1ead5}
+html[data-theme="dark"] .file-privacy-copy>p:not(.eyebrow){color:#bdd4c3}
+html[data-theme="dark"] .file-privacy-copy .file-privacy-tip{color:#a6c1ad}
+@media(max-width:700px){.service-grid{grid-auto-rows:auto}.service-bottom{margin-top:23px}.file-privacy-banner{grid-template-columns:34px minmax(0,1fr);gap:10px;margin:16px 0 20px;padding:16px}.file-privacy-icon{width:32px;height:32px;border-radius:9px}.file-privacy-icon svg{width:18px;height:18px}.file-privacy-copy h3{font-size:18px}.file-privacy-copy>p:not(.eyebrow){font-size:12px}}
