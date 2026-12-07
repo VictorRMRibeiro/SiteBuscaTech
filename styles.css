@@ -656,10 +656,10 @@ html[data-theme="dark"] .footer-privacy-link{color:#aabbb2}
 .scam-support-disclaimer{max-width:610px;margin-top:20px;color:#9fb5bf;font-size:10px;line-height:1.65}
 .scam-support-panel{padding:25px 26px 21px;border:1px solid rgba(255,111,105,.38);border-top:3px solid #ff716b;border-radius:18px;background:linear-gradient(155deg,rgba(255,112,105,.12),rgba(255,255,255,.055) 48%);box-shadow:0 22px 55px rgba(0,0,0,.2),0 0 30px rgba(255,80,75,.1);backdrop-filter:blur(8px)}
 .scam-panel-heading{display:flex;align-items:center;gap:13px;margin-bottom:17px}
-.scam-panel-icon{display:grid;flex:0 0 52px;place-items:center;width:52px;height:52px}
-.scam-panel-icon img{display:block;width:52px;height:52px;filter:drop-shadow(0 5px 12px rgba(255,75,70,.3))}
+.scam-panel-icon{display:grid;flex:0 0 88px;place-items:center;width:88px;height:88px}
+.scam-panel-icon img{display:block;width:88px;height:88px;filter:drop-shadow(0 7px 16px rgba(255,55,50,.42))}
 .scam-panel-heading>div>span{display:block;color:#a8d9ba;font-size:8px;font-weight:800;letter-spacing:1.25px}
-.scam-panel-heading>div>.scam-panel-alert-label{color:#ffaaa4;font-size:9px;letter-spacing:1.15px}
+.scam-panel-heading>div>.scam-panel-alert-label{display:inline-flex;align-items:center;padding:6px 9px;border:1px solid rgba(255,130,120,.56);border-radius:999px;background:rgba(229,72,67,.22);color:#ffd0cb;font-size:10px;font-weight:900;letter-spacing:1px}
 .scam-panel-heading h3{margin-top:3px;color:#f3fbf5;font-size:19px}
 .scam-first-step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:13px 0;border-top:1px solid rgba(220,244,227,.13)}
 .scam-first-step>span{display:grid;place-items:center;width:25px;height:25px;border:1px solid rgba(144,220,169,.35);border-radius:50%;color:#a6efbc;font:700 9px 'Manrope',sans-serif}
@@ -684,7 +684,7 @@ html[data-theme="dark"] .help-chat-custom-question{border-color:#42634a;backgrou
 html[data-theme="dark"] .help-chat-custom-question:hover{border-color:#5c946b;background:#203629}
 html[data-theme="dark"] .help-chat-message-preview{border-color:#354b3d;background:#17251c;color:#ccded1}
 @media(max-width:900px){.scam-support-grid{grid-template-columns:1fr;gap:28px}.scam-support-copy{max-width:720px}.scam-support-panel{max-width:720px}}
-@media(max-width:700px){.scam-support{padding:52px 0}.scam-support-grid{gap:24px}.scam-support-copy h2{font-size:clamp(32px,8vw,43px)}.scam-support-intro{font-size:14px}.scam-support-actions{align-items:flex-start;flex-direction:column;gap:15px}.scam-support-primary{min-height:49px}.scam-support-panel{padding:20px 17px 17px;border-radius:15px}.scam-panel-heading h3{font-size:17px}.scam-first-step{grid-template-columns:25px minmax(0,1fr);gap:9px}.scam-first-step p{font-size:11px}}
+@media(max-width:700px){.scam-support{padding:52px 0}.scam-support-grid{gap:24px}.scam-support-copy h2{font-size:clamp(32px,8vw,43px)}.scam-support-intro{font-size:14px}.scam-support-actions{align-items:flex-start;flex-direction:column;gap:15px}.scam-support-primary{min-height:49px}.scam-support-panel{padding:20px 17px 17px;border-radius:15px}.scam-panel-icon{flex-basis:72px;width:72px;height:72px}.scam-panel-icon img{width:72px;height:72px}.scam-panel-heading h3{font-size:17px}.scam-panel-heading>div>.scam-panel-alert-label{padding:5px 7px;font-size:9px;letter-spacing:.75px}.scam-first-step{grid-template-columns:25px minmax(0,1fr);gap:9px}.scam-first-step p{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.scam-support *{scroll-behavior:auto}}
 .privacy-page{min-height:calc(100vh - 160px);padding:52px 0 74px;background:var(--paper);color:var(--ink)}
 .privacy-content{max-width:900px}
