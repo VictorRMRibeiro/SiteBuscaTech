@@ -729,6 +729,7 @@ html[data-theme="dark"] .privacy-block a,html[data-theme="dark"] .privacy-back-l
 .prevention-checklist article p{color:#5a7061;font-size:11px;line-height:1.65}
 .prevention-checklist article strong{color:#244d35}
 .prevention-official-link{display:block;margin-top:9px;padding-top:13px;border-top:1px solid #e8efea;color:#087342;font-size:10px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.prevention-official-link+.prevention-pix-link{margin-top:7px;padding-top:7px;border-top:0}
 html[data-theme="dark"] .scam-prevention{background:linear-gradient(135deg,#101c16 0%,#14251a 100%);color:#e2eee5}
 html[data-theme="dark"] .prevention-label{border-color:#3b5b44;background:#17271e;color:#9be6ad}
 html[data-theme="dark"] .prevention-label i{background:#1e3c28;color:#8ceaa5}
