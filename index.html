@@ -227,7 +227,7 @@
       <button class="help-chat-close" id="help-chat-close" type="button" aria-label="Fechar conversa">×</button>
     </header>
     <div class="help-chat-log" id="help-chat-log" role="log" aria-live="polite" aria-relevant="additions text"></div>
-    <p class="help-chat-privacy"><strong>Privacidade</strong>Não envie senhas, códigos ou dados bancários. Os roteiros de prevenção e pós-golpe usam opções prontas: não pedem nem enviam relatos à IA e não salvam respostas. No fluxo de computador, equipamento e mensagens só vão ao Gemini se você aceitar; salvar um resumo exige outro consentimento. <a class="help-chat-privacy-link" href="privacidade.html" target="_blank" rel="noopener noreferrer">Veja como tratamos os dados</a></p>
+    <p class="help-chat-privacy"><strong>Privacidade</strong>Não envie senhas, códigos ou dados bancários. Os roteiros de prevenção e pós-golpe usam opções guiadas. Se escrever uma pergunta à equipe, ela não vai à IA nem é salva; só entra no rascunho do WhatsApp se você confirmar, e só é enviada quando você tocar em Enviar. <a class="help-chat-privacy-link" href="privacidade.html" target="_blank" rel="noopener noreferrer">Veja como tratamos os dados</a></p>
     <form class="help-chat-form" id="help-chat-form">
       <label class="visually-hidden" for="help-chat-input">Sua resposta</label>
       <input id="help-chat-input" name="resposta" type="text" maxlength="300" autocomplete="off" placeholder="Digite sua resposta">
@@ -535,6 +535,73 @@
     input.focus();
   }
 
+  function beginCustomQuestion(topic = 'orientação digital') {
+    customer.customQuestionTopic = topic;
+    askText('Escreva uma pergunta para a equipe BuscaTech. Não inclua senhas, códigos de verificação, CPF, dados de conta ou cartão, chaves Pix, valores ou dados de outra pessoa. O texto fica só nesta conversa; não vai à IA nem é salvo. Você poderá revisar antes de abrir o WhatsApp.', 'customQuestion', 'Sua pergunta (até 300 caracteres)');
+  }
+
+  function confirmCustomQuestion() {
+    const preview = document.createElement('div');
+    preview.className = 'help-chat-message-preview';
+    preview.textContent = customer.customQuestion;
+    log.append(preview);
+    askChoice('Quer abrir um rascunho no WhatsApp com essa pergunta? Revise e confirme que não incluiu dados sensíveis.', [
+      { label: 'Abrir rascunho no WhatsApp', value: 'open' },
+      { label: 'Editar pergunta', value: 'edit' },
+      { label: 'Cancelar', value: 'cancel' }
+    ], choice => {
+      if (choice === 'edit') {
+        preview.remove();
+        delete customer.customQuestion;
+        beginCustomQuestion(customer.customQuestionTopic);
+        return;
+      }
+      if (choice === 'cancel') {
+        preview.remove();
+        delete customer.customQuestion;
+        say('Rascunho cancelado. Nenhuma mensagem foi enviada.');
+        const restart = document.createElement('button');
+        restart.className = 'help-chat-restart';
+        restart.type = 'button';
+        restart.textContent = 'Voltar ao início';
+        restart.addEventListener('click', resetConversation, { once: true });
+        log.append(restart);
+        scrollChat();
+        return;
+      }
+
+      const message = [
+        'Olá, BuscaTech. Gostaria de falar com a equipe sobre orientação digital.',
+        `Assunto: ${customer.customQuestionTopic}`,
+        `Minha pergunta: ${customer.customQuestion}`
+      ].join('\n');
+      const whatsapp = document.createElement('a');
+      whatsapp.className = 'help-chat-whatsapp';
+      whatsapp.href = `https://wa.me/5561991533486?text=${encodeURIComponent(message)}`;
+      whatsapp.target = '_blank';
+      whatsapp.rel = 'noopener noreferrer';
+      whatsapp.textContent = 'Abrir rascunho no WhatsApp ↗';
+      log.append(whatsapp);
+
+      const note = document.createElement('p');
+      note.className = 'help-chat-send-note';
+      note.textContent = 'O texto só será enviado se você tocar em Enviar no WhatsApp. Confira o rascunho antes de enviar.';
+      log.append(note);
+      form.hidden = true;
+      scrollChat();
+      whatsapp.focus();
+    });
+  }
+
+  function addCustomQuestionButton(topic) {
+    const button = document.createElement('button');
+    button.className = 'help-chat-custom-question';
+    button.type = 'button';
+    button.textContent = 'Escrever uma pergunta para a equipe';
+    button.addEventListener('click', () => beginCustomQuestion(topic), { once: true });
+    log.append(button);
+  }
+
   function askChoice(message, options, onChoose) {
     say(message);
     question = '';
@@ -750,6 +817,7 @@
     whatsapp.rel = 'noopener noreferrer';
     whatsapp.textContent = 'Consultar orientação técnica com a equipe ↗';
     log.append(whatsapp);
+    addCustomQuestionButton('orientação após golpe digital');
 
     const restart = document.createElement('button');
     restart.className = 'help-chat-restart';
@@ -809,6 +877,7 @@
     whatsapp.rel = 'noopener noreferrer';
     whatsapp.textContent = 'Consultar orientação bancária preventiva ↗';
     log.append(whatsapp);
+    addCustomQuestionButton('prevenção de golpes bancários e digitais');
 
     const restart = document.createElement('button');
     restart.className = 'help-chat-restart';
@@ -852,10 +921,12 @@
     askChoice('Como posso ajudar você hoje?', [
       { label: 'Tenho um problema no computador', value: 'computer' },
       { label: 'Quero aprender a evitar golpes', value: 'prevention' },
-      { label: 'Fui vítima de um golpe digital', value: 'scam' }
+      { label: 'Fui vítima de um golpe digital', value: 'scam' },
+      { label: 'Quero escrever uma pergunta', value: 'custom' }
     ], value => {
       if (value === 'scam') startScamGuidance();
       else if (value === 'prevention') startPreventionGuidance();
+      else if (value === 'custom') beginCustomQuestion('orientação digital');
       else askText('Para organizar seu atendimento, como posso te chamar?', 'name', 'Seu nome');
     });
   }
@@ -891,9 +962,16 @@
     event.preventDefault();
     const answer = input.value.trim();
     if (!answer || !question) return;
-    say(answer, 'user');
     input.value = '';
 
+    if (question === 'customQuestion') {
+      customer.customQuestion = answer.slice(0, 300);
+      question = '';
+      confirmCustomQuestion();
+      return;
+    }
+
+    say(answer, 'user');
     if (question === 'name') {
       customer.name = answer.slice(0, 80);
       continueAfterName();

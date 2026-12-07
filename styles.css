@@ -671,9 +671,16 @@ html[data-theme="dark"] .footer-privacy-link{color:#aabbb2}
 .help-chat-official-links a{color:#087342;font-size:10px;font-weight:700;line-height:1.45;text-decoration:underline;text-underline-offset:2px}
 .help-chat-official-links a:hover{color:#064d2d}
 .help-chat-safety-note{padding:0 2px;color:#65766c;font-size:10px;line-height:1.5}
+.help-chat-custom-question{align-self:flex-start;min-height:42px;padding:10px 13px;border:1px solid #b9ddc5;border-radius:12px;background:#fff;color:#087342;font:700 11px 'DM Sans',sans-serif;text-align:left;cursor:pointer}
+.help-chat-custom-question:hover{border-color:#77bd8e;background:#f3fbf5}
+.help-chat-custom-question:focus-visible{outline:3px solid #1676d2;outline-offset:3px}
+.help-chat-message-preview{max-width:96%;padding:12px 14px;border:1px solid #d8e8dd;border-radius:13px;background:#f5faf6;color:#365444;font-size:11px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 html[data-theme="dark"] .help-chat-official-links{border-color:#354b3d;background:#17251c}
 html[data-theme="dark"] .help-chat-official-links a{color:#8de9a7}
 html[data-theme="dark"] .help-chat-safety-note{color:#b3c3b9}
+html[data-theme="dark"] .help-chat-custom-question{border-color:#42634a;background:#18281e;color:#8de9a7}
+html[data-theme="dark"] .help-chat-custom-question:hover{border-color:#5c946b;background:#203629}
+html[data-theme="dark"] .help-chat-message-preview{border-color:#354b3d;background:#17251c;color:#ccded1}
 @media(max-width:900px){.scam-support-grid{grid-template-columns:1fr;gap:28px}.scam-support-copy{max-width:720px}.scam-support-panel{max-width:720px}}
 @media(max-width:700px){.scam-support{padding:52px 0}.scam-support-grid{gap:24px}.scam-support-copy h2{font-size:clamp(32px,8vw,43px)}.scam-support-intro{font-size:14px}.scam-support-actions{align-items:flex-start;flex-direction:column;gap:15px}.scam-support-primary{min-height:49px}.scam-support-panel{padding:20px 17px 17px;border-radius:15px}.scam-panel-heading h3{font-size:17px}.scam-first-step{grid-template-columns:25px minmax(0,1fr);gap:9px}.scam-first-step p{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.scam-support *{scroll-behavior:auto}}
