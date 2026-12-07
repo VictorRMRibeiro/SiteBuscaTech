@@ -636,6 +636,47 @@ html[data-theme="dark"] .footer-reviews-status{border-color:#3b5144;background:#
 @media(prefers-reduced-motion:reduce){.hero-3d-scene,.finder-3d-scene,.hero-3d-scene::after,.finder-3d-scene::after{transition:none}.hero-3d-cursor-hint{display:none}}
 html[data-theme="dark"] .help-chat-privacy-link{color:#8ce6a4}
 html[data-theme="dark"] .footer-privacy-link{color:#aabbb2}
+
+/* Serviço de orientação pós-golpe: destaque visual e roteiro de cuidados imediatos. */
+.scam-support{position:relative;overflow:hidden;padding:72px 0;background:radial-gradient(ellipse at 12% 0%,rgba(47,144,99,.25),transparent 35%),linear-gradient(130deg,#082338 0%,#0b3441 55%,#0a2838 100%);color:#fff}
+.scam-support:before{position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.9%,rgba(139,236,170,.055) 50%,transparent 50.1%);content:"";pointer-events:none}
+.scam-support-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);align-items:center;gap:48px}
+.scam-support-badge{display:inline-flex;align-items:center;gap:9px;margin-bottom:22px;padding:8px 12px;border:1px solid rgba(140,236,170,.27);border-radius:999px;background:rgba(101,233,145,.09);color:#b8f3c9;font-size:9px;font-weight:800;letter-spacing:1.15px}
+.scam-support-badge i{width:7px;height:7px;border-radius:50%;background:#65e991;box-shadow:0 0 0 4px rgba(101,233,145,.13)}
+.scam-support-copy .eyebrow{margin-bottom:13px;color:#9eddb2;font-size:10px}
+.scam-support-copy h2{max-width:640px;font-size:clamp(34px,4.1vw,53px);letter-spacing:-.06em}
+.scam-support-copy h2 span{color:#7cf0a0}
+.scam-support-intro{max-width:590px;margin-top:18px;color:#c6d7df;font-size:15px;line-height:1.8}
+.scam-support-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:25px}
+.scam-support-primary{min-height:52px;padding:14px 18px;border:0;border-radius:10px;cursor:pointer}
+.scam-support-primary span{font-size:20px}
+.scam-support button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.scam-support-secondary{color:#d7e8e2;font-size:12px;font-weight:700;text-decoration:underline;text-decoration-color:rgba(182,235,199,.55);text-underline-offset:4px}
+.scam-support-secondary:hover{color:#8bf0a7}
+.scam-support-disclaimer{max-width:610px;margin-top:20px;color:#9fb5bf;font-size:10px;line-height:1.65}
+.scam-support-panel{padding:25px 26px 21px;border:1px solid rgba(169,218,190,.2);border-radius:18px;background:linear-gradient(155deg,rgba(255,255,255,.1),rgba(255,255,255,.055));box-shadow:0 22px 55px rgba(0,0,0,.2);backdrop-filter:blur(8px)}
+.scam-panel-heading{display:flex;align-items:center;gap:13px;margin-bottom:17px}
+.scam-panel-icon{display:grid;flex:0 0 38px;place-items:center;width:38px;height:38px;border:1px solid rgba(255,205,126,.3);border-radius:12px;background:rgba(255,189,93,.12);color:#ffd28b;font:800 20px 'Manrope',sans-serif}
+.scam-panel-heading>div>span{display:block;color:#a8d9ba;font-size:8px;font-weight:800;letter-spacing:1.25px}
+.scam-panel-heading h3{margin-top:3px;color:#f3fbf5;font-size:19px}
+.scam-first-step{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:13px 0;border-top:1px solid rgba(220,244,227,.13)}
+.scam-first-step>span{display:grid;place-items:center;width:25px;height:25px;border:1px solid rgba(144,220,169,.35);border-radius:50%;color:#a6efbc;font:700 9px 'Manrope',sans-serif}
+.scam-first-step p{color:#c3d4d9;font-size:11px;line-height:1.65}
+.scam-first-step strong{color:#f2faf4;font-weight:700}
+.scam-official-links{display:grid;gap:8px;margin-top:8px;padding-top:13px;border-top:1px solid rgba(220,244,227,.13)}
+.scam-official-links a{color:#aaf0bb;font-size:10px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.scam-official-links a:hover{color:#fff}
+.scam-panel-note{margin-top:13px;color:#a9bec4;font-size:9px;line-height:1.5}
+.help-chat-official-links{display:grid;gap:7px;padding:12px 13px;border:1px solid #d8eadf;border-radius:13px;background:#f4faf6}
+.help-chat-official-links a{color:#087342;font-size:10px;font-weight:700;line-height:1.45;text-decoration:underline;text-underline-offset:2px}
+.help-chat-official-links a:hover{color:#064d2d}
+.help-chat-safety-note{padding:0 2px;color:#65766c;font-size:10px;line-height:1.5}
+html[data-theme="dark"] .help-chat-official-links{border-color:#354b3d;background:#17251c}
+html[data-theme="dark"] .help-chat-official-links a{color:#8de9a7}
+html[data-theme="dark"] .help-chat-safety-note{color:#b3c3b9}
+@media(max-width:900px){.scam-support-grid{grid-template-columns:1fr;gap:28px}.scam-support-copy{max-width:720px}.scam-support-panel{max-width:720px}}
+@media(max-width:700px){.scam-support{padding:52px 0}.scam-support-grid{gap:24px}.scam-support-copy h2{font-size:clamp(32px,8vw,43px)}.scam-support-intro{font-size:14px}.scam-support-actions{align-items:flex-start;flex-direction:column;gap:15px}.scam-support-primary{min-height:49px}.scam-support-panel{padding:20px 17px 17px;border-radius:15px}.scam-panel-heading h3{font-size:17px}.scam-first-step{grid-template-columns:25px minmax(0,1fr);gap:9px}.scam-first-step p{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.scam-support *{scroll-behavior:auto}}
 .privacy-page{min-height:calc(100vh - 160px);padding:52px 0 74px;background:var(--paper);color:var(--ink)}
 .privacy-content{max-width:900px}
 .privacy-content>.eyebrow{margin:0 0 11px;color:#16814a;font-size:10px}
