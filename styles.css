@@ -758,3 +758,60 @@ html[data-theme="dark"] .prevention-checklist article strong{color:#dbeade}
 html[data-theme="dark"] .prevention-official-link{border-color:#2e4334}
 @media(max-width:900px){.scam-prevention-grid{grid-template-columns:1fr;gap:27px}.scam-prevention-copy,.prevention-checklist{max-width:720px}}
 @media(max-width:700px){.scam-prevention{padding:50px 0}.scam-prevention-grid{gap:22px}.scam-prevention-copy h2{font-size:clamp(31px,8vw,41px)}.scam-prevention-copy>p:not(.eyebrow){font-size:13px}.scam-prevention-actions{align-items:flex-start;flex-direction:column;gap:14px}.prevention-checklist{padding:20px 17px 17px;border-radius:15px}.prevention-checklist-heading h3{font-size:18px}}
+
+/* Paleta BuscaTech: azul para tecnologia, verde para confiança e coral para alertas. */
+:root{--blue:#176dc1;--brand-blue:#176dc1;--brand-blue-hover:#125aa3;--brand-cyan:#55c3db;--brand-blue-soft:#edf5ff;--brand-blue-line:#d2e3f6}
+.brand span{color:var(--brand-blue)}
+.button:not(.dark){background:var(--brand-blue);color:#fff;box-shadow:0 8px 20px rgba(23,109,193,.22)}
+.button:not(.dark):hover{background:var(--brand-blue-hover);color:#fff;box-shadow:0 11px 25px rgba(18,90,163,.28)}
+.hero h1 span{color:var(--brand-cyan)}
+.coverage{background:linear-gradient(110deg,#e9f3ff,#eff8fc);border-color:var(--brand-blue-line)}
+.coverage span{color:#416b94}
+.coverage p{color:#1a3d5b}
+.coverage i{color:#91b6dc}
+.services{background:linear-gradient(180deg,#f4f8fc 0%,var(--brand-blue-soft) 100%)}
+.section-heading .eyebrow,.care-copy .eyebrow,.visual-gallery .section-heading .eyebrow,.faq-section .section-heading .eyebrow{color:#286eaf}
+.service:before{background:linear-gradient(90deg,#2679cf,#55c3db)}
+.service:hover{border-color:#bfd6ef}
+.service-bottom a,.care-copy .text-link{color:#176dc1}
+.care-copy h2 span{color:#246eae}
+.contact-details b,.contact-details a:hover strong{color:var(--brand-cyan)}
+.help-chat-launcher{background:linear-gradient(135deg,#2878bd 0%,#145fa9 100%);color:#fff;border-color:rgba(255,255,255,.88);box-shadow:0 5px 0 #0d4f91,0 15px 32px rgba(4,25,39,.28),0 0 0 5px rgba(45,132,207,.15)}
+.help-chat-launcher:hover{background:linear-gradient(135deg,#2878bd 0%,#176bb7 100%);box-shadow:0 6px 0 #0d4f91,0 18px 38px rgba(4,25,39,.32),0 0 0 6px rgba(45,132,207,.2)}
+.help-chat-launcher::before{background:linear-gradient(180deg,#176bb7,#0d4f91);filter:drop-shadow(0 3px 5px rgba(8,49,92,.25))}
+.scam-prevention{background:linear-gradient(135deg,#edf5ff 0%,#f8fafc 55%,#e9f5fa 100%);color:#17364f}
+.prevention-label{border-color:#d1e2f3;background:#fff;color:#286da9}
+.prevention-label i{background:#e4f2ff;color:#176dc1}
+.scam-prevention-copy .eyebrow{color:#3677af}
+.scam-prevention-copy h2{color:#17364f}
+.scam-prevention-copy h2 span{color:#176dc1}
+.scam-prevention-copy>p:not(.eyebrow){color:#536a7b}
+.prevention-checklist{border-color:#d6e4f1;box-shadow:0 16px 38px rgba(25,73,120,.075)}
+.prevention-checklist-heading>span{color:#3677af}
+.prevention-checklist-heading h3{color:#1c3d59}
+.prevention-checklist article{border-color:#e5edf5}
+.prevention-checklist article>span{border-color:#c7dced;color:#2676b2}
+.prevention-checklist article p{color:#566e80}
+.prevention-checklist article strong{color:#24445f}
+.prevention-official-link{border-color:#e5edf5;color:#176dc1}
+html[data-theme="dark"] .coverage{background:linear-gradient(110deg,#15283c,#172c39);border-color:#2b455c}
+html[data-theme="dark"] .coverage span{color:#a8c9e9}
+html[data-theme="dark"] .coverage p{color:#e1edf8}
+html[data-theme="dark"] .coverage i{color:#6c91b8}
+html[data-theme="dark"] .section-heading .eyebrow,html[data-theme="dark"] .care-copy .eyebrow,html[data-theme="dark"] .visual-gallery .section-heading .eyebrow,html[data-theme="dark"] .faq-section .section-heading .eyebrow{color:#8dcdf1}
+html[data-theme="dark"] .care-copy h2 span{color:#72d4e5}
+html[data-theme="dark"] .scam-prevention{background:linear-gradient(135deg,#102438 0%,#122a39 100%);color:#e2edf5}
+html[data-theme="dark"] .prevention-label{border-color:#35546e;background:#152b3d;color:#a9d7f6}
+html[data-theme="dark"] .prevention-label i{background:#1d405a;color:#8dd4f1}
+html[data-theme="dark"] .scam-prevention-copy .eyebrow{color:#91c9eb}
+html[data-theme="dark"] .scam-prevention-copy h2{color:#e5eef5}
+html[data-theme="dark"] .scam-prevention-copy h2 span{color:#72d4e5}
+html[data-theme="dark"] .scam-prevention-copy>p:not(.eyebrow){color:#bdcfdd}
+html[data-theme="dark"] .prevention-checklist{border-color:#304b61;background:#162b3d;box-shadow:0 16px 38px rgba(0,0,0,.22)}
+html[data-theme="dark"] .prevention-checklist-heading>span{color:#91c9eb}
+html[data-theme="dark"] .prevention-checklist-heading h3{color:#e5eef5}
+html[data-theme="dark"] .prevention-checklist article{border-color:#30485c}
+html[data-theme="dark"] .prevention-checklist article>span{border-color:#3c6787;color:#8dd4f1}
+html[data-theme="dark"] .prevention-checklist article p{color:#bdcfdd}
+html[data-theme="dark"] .prevention-checklist article strong{color:#e0ebf4}
+html[data-theme="dark"] .prevention-official-link{border-color:#30485c;color:#9fd0f0}
