@@ -898,3 +898,6 @@ html[data-theme="dark"] .workshop-action{border-color:#34516a;background:rgba(10
 html[data-theme="dark"] .workshop-format{color:#d4e4ee}
 @media(max-width:900px){.workshop-card{grid-template-columns:1fr;gap:18px}.workshop-action{max-width:500px}}
 @media(max-width:700px){.workshop-card{gap:16px;margin-top:15px;padding:23px 18px;border-radius:15px}.workshop-copy h3{font-size:22px}.workshop-copy>p{font-size:13px}.workshop-topics{grid-template-columns:1fr;gap:7px;margin-top:12px}.workshop-action{max-width:none;padding:16px}.workshop-button{width:100%}}
+.workshop-contact-link{color:#176dc1;font-size:13px;font-weight:750;line-height:1.55;text-decoration:underline;text-decoration-color:#a8cce5;text-underline-offset:4px}
+.workshop-contact-link:hover{color:#125aa3}
+html[data-theme="dark"] .workshop-contact-link{color:#9fd0f0;text-decoration-color:#557e99}
