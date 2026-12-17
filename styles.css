@@ -874,3 +874,27 @@ html[data-theme="dark"] .reading-mode-symbol{background:#123b56;color:#d8efff}
 html[data-theme="dark"] .service-value-points span{border-color:#355a74;background:#183347;color:#bfdef1}
 @media(max-width:700px){.service-value-points{gap:6px}.service-value-points span{font-size:10px;padding:4px 8px}}
 @media(min-width:701px) and (max-width:950px){.pricing-inclusions-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Oficina para idosos, familias e grupos */
+.workshop-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.55fr);align-items:center;gap:28px;margin:20px auto 0;padding:28px 30px;border:1px solid #d5e4f0;border-top:4px solid #ef756d;border-radius:18px;background:linear-gradient(112deg,#f3f8ff 0%,#f2fbf7 72%,#fff5f2 100%);box-shadow:0 18px 42px rgba(24,75,112,.11)}
+.workshop-copy{max-width:760px}
+.workshop-kicker{display:inline-flex;align-items:center;margin-bottom:8px;color:#b84945;font-size:10px;font-weight:900;letter-spacing:1px}
+.workshop-copy h3{color:#17364f;font-size:25px;line-height:1.25}
+.workshop-copy>p{margin-top:9px;color:#4d6577;font-size:14px;line-height:1.75}
+.workshop-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;margin:15px 0 0;padding:0;list-style:none}
+.workshop-topics li{position:relative;padding-left:24px;color:#294d66;font-size:13px;line-height:1.55}
+.workshop-topics li:before{position:absolute;left:0;top:.13em;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#dceefa;color:#176dc1;font-size:11px;font-weight:900;content:"✓"}
+.workshop-copy>p.workshop-note{margin-top:13px;color:#5d7180;font-size:12px}
+.workshop-action{display:grid;gap:12px;padding:20px;border:1px solid #d9e5ed;border-radius:14px;background:rgba(255,255,255,.82)}
+.workshop-format{color:#34566e;font-size:13px;font-weight:750;line-height:1.6}
+.workshop-button{width:100%;min-height:52px;justify-content:space-between}
+html[data-theme="dark"] .workshop-card{border-color:#2d506a;border-top-color:#ef8179;background:linear-gradient(112deg,#142b40,#152f35 72%,#30262c);box-shadow:0 16px 38px rgba(0,0,0,.22)}
+html[data-theme="dark"] .workshop-kicker{color:#ffaaa3}
+html[data-theme="dark"] .workshop-copy h3{color:#e7f1f8}
+html[data-theme="dark"] .workshop-copy>p{color:#c0d2df}
+html[data-theme="dark"] .workshop-topics li{color:#d5e6f1}
+html[data-theme="dark"] .workshop-topics li:before{background:#1d405a;color:#9bd1f2}
+html[data-theme="dark"] .workshop-action{border-color:#34516a;background:rgba(10,27,41,.72)}
+html[data-theme="dark"] .workshop-format{color:#d4e4ee}
+@media(max-width:900px){.workshop-card{grid-template-columns:1fr;gap:18px}.workshop-action{max-width:500px}}
+@media(max-width:700px){.workshop-card{gap:16px;margin-top:15px;padding:23px 18px;border-radius:15px}.workshop-copy h3{font-size:22px}.workshop-copy>p{font-size:13px}.workshop-topics{grid-template-columns:1fr;gap:7px;margin-top:12px}.workshop-action{max-width:none;padding:16px}.workshop-button{width:100%}}
