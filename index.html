@@ -10,7 +10,7 @@
   <script src="analytics.js" defer></script>
   <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="BuscaTech — Manutenção, hardware e orientação digital no DF"><meta property="og:description" content="Manutenção de computadores, consultoria de hardware e orientação preventiva contra golpes digitais, bancários e financeiros no DF.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=20261217-workshop-guide-cta">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=20261217-scam-prevention-game">
 </head>
 <body>
 <a class="skip" href="#principal">Ir para o conteúdo</a>
@@ -131,11 +131,40 @@
         <p class="workshop-note">A participação não exige compartilhar senhas, dados bancários ou relatar experiências pessoais. Um familiar pode acompanhar, se a pessoa desejar.</p>
       </div>
       <div class="workshop-action">
-        <span class="workshop-format">Consulte o guia gratuito. Para participar da oficina, consulte formato, disponibilidade e valor antes de agendar.</span>
-        <a class="button workshop-button" href="output/pdf/guia-gratuito-contra-golpes.pdf" download>Baixar o guia gratuito <span aria-hidden="true">↓</span></a>
+        <span class="workshop-format">Jogue gratuitamente: leia cada situação, escolha como agiria e veja uma dica prática. Para a oficina, consulte formato, disponibilidade e valor.</span>
+        <a class="button workshop-button" href="#jogo-prevencao" data-start-prevention-game>Começar o jogo gratuito <span aria-hidden="true">→</span></a>
         <a class="workshop-contact-link" href="https://wa.me/5561991533486?text=Ol%C3%A1%2C%20BuscaTech!%20Quero%20consultar%20formatos%2C%20datas%20e%20valores%20da%20oficina%20de%20preven%C3%A7%C3%A3o%20contra%20golpes." target="_blank" rel="noopener noreferrer">Quer consultar a oficina? Fale conosco no WhatsApp <span aria-hidden="true">↗</span></a>
       </div>
     </aside>
+    <section class="prevention-game-section" id="jogo-prevencao" tabindex="-1" aria-labelledby="prevention-game-title">
+      <div class="game-heading">
+        <span>JOGO GRATUITO · 5 SITUAÇÕES</span>
+        <h3 id="prevention-game-title">Como você agiria?</h3>
+        <p>Leia cada situação e escolha uma resposta. Depois, veja uma explicação simples. Não é uma prova e você não precisa informar dados pessoais.</p>
+      </div>
+      <div class="prevention-game-play" id="prevention-game-play" hidden>
+        <div class="game-progress">
+          <span id="game-progress-label">Situação 1 de 5</span>
+          <progress id="game-progress" value="1" max="5" aria-label="Progresso do jogo"></progress>
+        </div>
+        <div class="game-question">
+          <h4 id="game-prompt" tabindex="-1"></h4>
+          <div class="game-options" id="game-options" role="group" aria-labelledby="game-prompt"></div>
+          <div class="game-feedback" id="game-feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+          <button class="button game-next" id="game-next" type="button" hidden>Próxima situação <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+      <div class="game-summary" id="game-summary" tabindex="-1" hidden>
+        <span class="game-summary-icon" aria-hidden="true">✓</span>
+        <h4>Você concluiu as cinco situações!</h4>
+        <p>Se ficar em dúvida: pare, não compartilhe senhas ou códigos e confirme diretamente com a instituição por um canal oficial.</p>
+        <div class="game-summary-actions">
+          <a class="button" href="output/pdf/guia-gratuito-contra-golpes.pdf" download>Baixar o guia gratuito <span aria-hidden="true">↓</span></a>
+          <button class="game-restart" id="game-restart" type="button">Jogar novamente</button>
+        </div>
+      </div>
+      <noscript><p class="game-noscript">O jogo precisa de JavaScript para funcionar. Você pode baixar o <a href="output/pdf/guia-gratuito-contra-golpes.pdf" download>guia gratuito contra golpes</a> ou pedir a um familiar para habilitar o JavaScript neste navegador.</p></noscript>
+    </section>
   </div>
 </section>
 <section class="quick-services" aria-label="Acessos rápidos aos serviços"><div class="container quick-services-inner"><div class="quick-services-heading"><span>COMO PODEMOS AJUDAR?</span><strong>Escolha seu próximo passo.</strong></div><div class="quick-service-links"><a class="quick-service-card" href="#servicos"><span>GUIA INTERATIVO</span><strong>Ainda não sabe qual serviço escolher?</strong><small>Encontre uma opção para começar <b aria-hidden="true">↗</b></small></a><a class="quick-service-card" href="https://wa.me/5561991533486?text=Quero%20agendar%20um%20diagn%C3%B3stico%20t%C3%A9cnico%20por%20R%24%2050." target="_blank" rel="noopener noreferrer"><span>DIAGNÓSTICO TÉCNICO</span><strong>R$ 50</strong><small>Agende uma avaliação profissional <b aria-hidden="true">↗</b></small></a><a class="quick-service-card" href="https://wa.me/5561991533486?text=Quero%20agendar%20uma%20consultoria%20online%20de%20hardware%20por%20R%24%2050%20por%20reuni%C3%A3o." target="_blank" rel="noopener noreferrer"><span>CONSULTORIA ONLINE</span><strong>R$ 50 <small>por reunião</small></strong><small>Planeje upgrades compatíveis <b aria-hidden="true">↗</b></small></a></div></div></section>
@@ -1067,6 +1096,139 @@
     symbol.textContent = enlarged ? 'A−' : 'A+';
     label.textContent = enlarged ? 'Texto normal' : 'Aumentar texto';
   });
+})();
+</script>
+<script>
+(() => {
+  const play = document.getElementById('prevention-game-play');
+  const prompt = document.getElementById('game-prompt');
+  const options = document.getElementById('game-options');
+  const feedback = document.getElementById('game-feedback');
+  const next = document.getElementById('game-next');
+  const progress = document.getElementById('game-progress');
+  const progressLabel = document.getElementById('game-progress-label');
+  const summary = document.getElementById('game-summary');
+  const restart = document.getElementById('game-restart');
+  if (!play || !prompt || !options || !feedback || !next || !progress || !progressLabel || !summary || !restart) return;
+
+  const situations = [
+    {
+      question: 'Uma pessoa liga dizendo ser do banco. Ela afirma que sua conta foi invadida e pede um Pix para uma “conta segura”. O que você faz?',
+      choices: [
+        'Fazer o Pix agora e conferir depois.',
+        'Encerrar a ligação e procurar o banco pelo aplicativo oficial ou número do cartão.'
+      ],
+      answer: 1,
+      good: 'Boa escolha. Banco não pede transferência para proteger saldo. Encerre a ligação e confirme a situação por um canal oficial que você mesmo acessou.',
+      rethink: 'Essa proposta pede uma transferência sob pressão. Não envie o Pix; encerre o contato e confirme com o banco pelo aplicativo oficial ou número do cartão.'
+    },
+    {
+      question: 'Uma mensagem de um familiar diz que trocou de número, precisa de dinheiro com urgência e pede segredo. Qual é o próximo passo?',
+      choices: [
+        'Ligar para o familiar pelo número que você já conhece e confirmar o pedido.',
+        'Enviar o dinheiro logo, já que a mensagem parece vir da pessoa.'
+      ],
+      answer: 0,
+      good: 'Isso ajuda a confirmar a identidade. Use um número ou contato que já conhecia, sem depender dos dados enviados na mensagem suspeita.',
+      rethink: 'Uma foto e um nome conhecidos não confirmam quem está escrevendo. Antes de transferir, ligue para o número que você já tinha ou confirme por outro canal conhecido.'
+    },
+    {
+      question: 'Chega uma mensagem inesperada com um link para “desbloquear o acesso ao banco”. O que é mais seguro?',
+      choices: [
+        'Abrir o link porque a mensagem tem o logotipo do banco.',
+        'Não abrir o link e acessar o aplicativo oficial que você já usa.'
+      ],
+      answer: 1,
+      good: 'Certo. Logotipos e nomes podem ser copiados. Abra o aplicativo oficial por conta própria ou procure o endereço oficial digitando-o no navegador.',
+      rethink: 'O visual de uma mensagem pode ser imitado. Não abra o link inesperado; confira o assunto pelo aplicativo ou site oficial acessado por você.'
+    },
+    {
+      question: 'Durante uma ligação, pedem o código de seis números que acabou de chegar por SMS. O que você deve fazer?',
+      choices: [
+        'Não informar o código e encerrar o contato; se já compartilhou, avisar o banco por canal oficial.',
+        'Informar o código para provar que é o titular da conta.'
+      ],
+      answer: 0,
+      good: 'Boa escolha. Senhas e códigos são pessoais. Se já compartilhou algum, use um aparelho confiável para proteger a conta e avise a instituição pelos canais oficiais.',
+      rethink: 'Esse código pode permitir acesso à sua conta. Não o informe; encerre a conversa e, se já compartilhou, procure o banco por um canal oficial.'
+    },
+    {
+      question: 'Você percebe que acabou de fazer um Pix após uma conversa suspeita. O que fazer primeiro?',
+      choices: [
+        'Esperar alguns dias para ver se a pessoa devolve o valor.',
+        'Contatar o banco imediatamente, contestar a transação e guardar comprovantes e protocolo.'
+      ],
+      answer: 1,
+      good: 'Certo. Aja rápido pelo canal oficial do banco, preserve os registros e pergunte se o MED se aplica ao caso. A análise não garante devolução.',
+      rethink: 'Esperar pode atrasar o atendimento. Contate o banco imediatamente por um canal oficial, conteste a transação e guarde comprovantes e protocolos.'
+    }
+  ];
+
+  let current = 0;
+  let answered = false;
+
+  function showSituation() {
+    const situation = situations[current];
+    answered = false;
+    progress.value = current + 1;
+    progress.setAttribute('aria-valuetext', 'Situação ' + (current + 1) + ' de ' + situations.length);
+    progressLabel.textContent = 'Situação ' + (current + 1) + ' de ' + situations.length;
+    prompt.textContent = situation.question;
+    options.replaceChildren(...situation.choices.map((choice, choiceIndex) => {
+      const button = document.createElement('button');
+      button.className = 'game-choice';
+      button.type = 'button';
+      button.textContent = choice;
+      button.addEventListener('click', () => chooseAnswer(choiceIndex));
+      return button;
+    }));
+    feedback.hidden = true;
+    feedback.className = 'game-feedback';
+    feedback.textContent = '';
+    next.hidden = true;
+    next.textContent = current === situations.length - 1 ? 'Concluir jogo' : 'Próxima situação';
+  }
+
+  function chooseAnswer(choiceIndex) {
+    if (answered) return;
+    answered = true;
+    const situation = situations[current];
+    options.querySelectorAll('button').forEach(button => { button.disabled = true; });
+    const correct = choiceIndex === situation.answer;
+    feedback.classList.add(correct ? 'is-good' : 'is-guide');
+    feedback.textContent = correct ? situation.good : situation.rethink;
+    feedback.hidden = false;
+    next.hidden = false;
+  }
+
+  next.addEventListener('click', () => {
+    if (current < situations.length - 1) {
+      current += 1;
+      showSituation();
+      prompt.focus({ preventScroll: true });
+      return;
+    }
+    play.hidden = true;
+    summary.hidden = false;
+    summary.focus({ preventScroll: true });
+  });
+
+  restart.addEventListener('click', () => {
+    current = 0;
+    summary.hidden = true;
+    play.hidden = false;
+    showSituation();
+    prompt.focus({ preventScroll: true });
+  });
+
+  document.querySelectorAll('[data-start-prevention-game]').forEach(link => {
+    link.addEventListener('click', () => {
+      window.setTimeout(() => prompt.focus({ preventScroll: true }), 0);
+    });
+  });
+
+  play.hidden = false;
+  showSituation();
 })();
 </script>
 </body></html>
