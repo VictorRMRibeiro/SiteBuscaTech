@@ -962,3 +962,22 @@ html[data-theme="dark"] .game-noscript{background:#3a301d;color:#f3dfaf}
   .game-summary-actions{align-items:stretch;flex-direction:column}
   .game-summary-actions .button,.game-restart{width:100%;justify-content:space-between}
 }
+
+/* Entrada principal: dois caminhos de atendimento com o mesmo destaque. */
+.hero-paths{display:grid;gap:10px;margin-top:25px;max-width:540px}
+.hero-path-card{display:grid;grid-template-columns:44px minmax(0,1fr) 22px;align-items:center;gap:12px;min-height:88px;padding:13px 15px;border:1px solid rgba(171,220,232,.24);border-radius:14px;background:rgba(4,25,41,.56);color:#fff;transition:transform .16s ease,border-color .16s ease,background .16s ease}
+.hero-path-card:hover{transform:translateY(-2px);border-color:rgba(124,240,160,.65);background:rgba(11,49,66,.8)}
+.hero-path-card:focus-visible{outline:3px solid #8aefaa;outline-offset:4px}
+.hero-path-icon{display:grid;place-items:center;width:42px;height:42px;border:1px solid rgba(139,236,170,.24);border-radius:12px;background:rgba(101,233,145,.1);color:#8cf0a8}
+.hero-path-icon svg{display:block;width:25px;height:25px}
+.hero-path-scam .hero-path-icon{border-color:rgba(255,183,126,.28);background:rgba(255,156,87,.1);color:#ffc18f}
+.hero-path-copy{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:2px}
+.hero-path-kicker{color:#a5eeb9;font-size:9px;font-weight:800;letter-spacing:1px;line-height:1.35}
+.hero-path-scam .hero-path-kicker{color:#ffd0a7}
+.hero-path-copy strong{font-family:'Manrope',Arial,sans-serif;font-size:15px;line-height:1.35;letter-spacing:-.02em}
+.hero-path-copy small{color:#bfd0dc;font-size:11px;line-height:1.4}
+.hero-path-arrow{color:#8cf0a8;font-size:22px;font-weight:700;line-height:1}
+.hero-path-card:hover .hero-path-arrow{transform:translate(2px,-2px)}
+@media(max-width:700px){.hero-paths{gap:8px;margin-top:21px}.hero-path-card{grid-template-columns:38px minmax(0,1fr) 20px;gap:10px;min-height:82px;padding:11px 12px;border-radius:12px}.hero-path-icon{width:36px;height:36px;border-radius:10px}.hero-path-icon svg{width:22px;height:22px}.hero-path-copy strong{font-size:14px}.hero-path-copy small{font-size:10px}}
+@media(max-width:360px){.hero-path-card{grid-template-columns:34px minmax(0,1fr) 18px;gap:8px;padding:10px}.hero-path-icon{width:33px;height:33px}.hero-path-kicker{font-size:8px}.hero-path-copy strong{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.hero-path-card,.hero-path-arrow{transition:none}.hero-path-card:hover{transform:none}}
