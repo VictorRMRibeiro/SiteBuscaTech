@@ -916,6 +916,11 @@ html[data-theme="dark"] .workshop-contact-link{color:#9fd0f0;text-decoration-col
 .game-progress progress::-webkit-progress-bar{border-radius:99px;background:#dce8f0}
 .game-progress progress::-webkit-progress-value{border-radius:99px;background:linear-gradient(90deg,#65e991,#55c3db,#176dc1)}
 .game-progress progress::-moz-progress-bar{border-radius:99px;background:linear-gradient(90deg,#65e991,#55c3db,#176dc1)}
+.game-scene{max-width:760px;margin:0 0 16px;padding:16px 18px;border:1px solid #c7dce9;border-left:4px solid #39a96b;border-radius:13px;background:linear-gradient(120deg,#fff 0%,#f1f8f4 100%)}
+.game-scene-heading{display:flex;flex-wrap:wrap;align-items:center;gap:9px;color:#37614b;font-size:10px;font-weight:850;letter-spacing:.75px}
+.game-scene-mark{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#dff3e5;color:#137541;font-size:14px}
+.game-simulation-label{margin-left:auto;padding:5px 8px;border:1px solid #cbded2;border-radius:999px;color:#52735e;font-size:8px;letter-spacing:.65px}
+.game-scene>p{margin-top:12px;color:#183d2b;font-size:16px;font-weight:650;line-height:1.65}
 .game-question h4{margin-bottom:14px;color:#17364f;font-size:20px;line-height:1.5}
 .game-question h4:focus{outline:3px solid #55c3db;outline-offset:5px;border-radius:3px}
 .game-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -931,6 +936,12 @@ html[data-theme="dark"] .workshop-contact-link{color:#9fd0f0;text-decoration-col
 .game-summary-icon{display:grid;place-items:center;width:42px;height:42px;margin-bottom:10px;border-radius:50%;background:#d5f0dc;color:#138a55;font-size:23px;font-weight:900}
 .game-summary h4{color:#173e2a;font-size:22px}
 .game-summary>p{margin-top:7px;color:#3e5e4a;font-size:15px;line-height:1.7}
+.game-summary-guidance{margin-top:16px;padding:14px 16px;border:1px solid #cde0ce;border-radius:11px;background:#f8fcf8;color:#31563c;font-size:13px;line-height:1.7}
+.game-summary-guidance strong{color:#173e2a}
+.game-summary-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px;margin-top:13px}
+.game-summary-links a{display:flex;min-height:48px;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #d2e4d7;border-radius:10px;background:#fff;color:#17633b;font-size:11px;font-weight:750;line-height:1.5;text-decoration:underline;text-underline-offset:3px}
+.game-summary-links a:hover{border-color:#8ac49a;background:#f6fbf7}
+.game-summary-links a:focus-visible{outline:3px solid #55c3db;outline-offset:3px}
 .game-summary-actions{display:flex;flex-wrap:wrap;align-items:center;gap:13px;margin-top:16px}
 .game-restart{min-height:50px;padding:12px 17px;border:1px solid #176dc1;border-radius:10px;background:#fff;color:#176dc1;font:700 14px 'DM Sans',Arial,sans-serif;cursor:pointer}
 .game-noscript{margin-top:18px;padding:15px;border-radius:10px;background:#fff8e9;color:#684914;font-size:14px;line-height:1.7}
@@ -942,12 +953,21 @@ html[data-theme="dark"] .game-heading>p,html[data-theme="dark"] .game-progress>s
 html[data-theme="dark"] .game-progress progress,html[data-theme="dark"] .game-progress progress::-webkit-progress-bar{background:#304b60}
 html[data-theme="dark"] .game-choice{border-color:#38576d;background:#182f42;color:#e0edf5}
 html[data-theme="dark"] .game-choice:hover:not(:disabled){border-color:#72bcea;background:#1b3b53}
+html[data-theme="dark"] .game-scene{border-color:#345447;border-left-color:#5ecb83;background:linear-gradient(120deg,#182821,#172d24)}
+html[data-theme="dark"] .game-scene-heading{color:#bdd8c4}
+html[data-theme="dark"] .game-scene-mark{background:#244b31;color:#a6e8b8}
+html[data-theme="dark"] .game-simulation-label{border-color:#3e604a;color:#b6d7be}
+html[data-theme="dark"] .game-scene>p{color:#e2f0e5}
 html[data-theme="dark"] .game-feedback.is-good{border-color:#4d9165;background:#183929;color:#c6edcf}
 html[data-theme="dark"] .game-feedback.is-guide{border-color:#a77e3d;background:#3a301d;color:#f3dfaf}
 html[data-theme="dark"] .game-summary{border-color:#3e7750;background:#172d20}
 html[data-theme="dark"] .game-summary-icon{background:#214a2c;color:#a7e2b4}
 html[data-theme="dark"] .game-summary h4{color:#e2f0e5}
 html[data-theme="dark"] .game-summary>p{color:#c3d8c8}
+html[data-theme="dark"] .game-summary-guidance{border-color:#3b5c43;background:#17291d;color:#c8dec9}
+html[data-theme="dark"] .game-summary-guidance strong{color:#e0f0e1}
+html[data-theme="dark"] .game-summary-links a{border-color:#365442;background:#17271d;color:#a6e7b8}
+html[data-theme="dark"] .game-summary-links a:hover{border-color:#5a8b68;background:#1d3526}
 html[data-theme="dark"] .game-restart{border-color:#79bde5;background:#163248;color:#c5e5f7}
 html[data-theme="dark"] .game-noscript{background:#3a301d;color:#f3dfaf}
 @media(max-width:700px){
@@ -957,14 +977,19 @@ html[data-theme="dark"] .game-noscript{background:#3a301d;color:#f3dfaf}
   .prevention-game-play{margin-top:18px}
   .game-progress{grid-template-columns:1fr;gap:8px}
   .game-question h4{font-size:18px}
+  .game-scene{padding:14px}
+  .game-scene>p{font-size:14px}
+  .game-simulation-label{margin-left:0}
   .game-options{grid-template-columns:1fr;gap:9px}
   .game-choice{min-height:66px;padding:14px;font-size:14px}
   .game-feedback{padding:14px;font-size:14px}
   .game-next{width:100%;justify-content:space-between}
   .game-summary{padding:17px}
+  .game-summary-links{grid-template-columns:1fr}
   .game-summary-actions{align-items:stretch;flex-direction:column}
   .game-summary-actions .button,.game-restart{width:100%;justify-content:space-between}
 }
+@media(prefers-reduced-motion:reduce){.game-choice{transition:none}.game-choice:hover:not(:disabled){transform:none}}
 
 /* Entrada principal: dois caminhos de atendimento com o mesmo destaque. */
 .hero-paths{display:grid;gap:10px;margin-top:25px;max-width:540px}

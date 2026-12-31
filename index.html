@@ -10,7 +10,7 @@
   <script src="analytics.js" defer></script>
   <meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:title" content="BuscaTech — Golpes digitais e manutenção de computadores no DF"><meta property="og:description" content="Orientação preventiva e pós-golpe digital, manutenção de computadores e consultoria de hardware no DF. Entenda os próximos passos com a BuscaTech.">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://images.unsplash.com" crossorigin>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=20261117-consultation-flow">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=20261117-missao-antigolpe">
 </head>
 <body>
 <a class="skip" href="#principal">Ir para o conteúdo</a>
@@ -150,9 +150,9 @@
     </aside>
     <section class="prevention-game-section" id="jogo-prevencao" tabindex="-1" aria-labelledby="prevention-game-title">
       <div class="game-heading">
-        <span>JOGO GRATUITO · 5 SITUAÇÕES</span>
-        <h3 id="prevention-game-title">Como você agiria?</h3>
-        <p>Leia cada situação e escolha uma resposta. Depois, veja uma explicação simples. Não é uma prova e você não precisa informar dados pessoais.</p>
+        <span>MISSÃO ANTI-GOLPE · 5 CENAS FICTÍCIAS</span>
+        <h3 id="prevention-game-title">Pause, confira e escolha como agir.</h3>
+        <p>Veja uma situação fictícia, escolha seu próximo passo e descubra os sinais de alerta. É um treino educativo, sem nota, cadastro ou envio de dados pessoais.</p>
       </div>
       <div class="prevention-game-play" id="prevention-game-play" hidden>
         <div class="game-progress">
@@ -160,6 +160,10 @@
           <progress id="game-progress" value="1" max="5" aria-label="Progresso do jogo"></progress>
         </div>
         <div class="game-question">
+          <div class="game-scene" role="group" aria-label="Cena fictícia para aprendizado">
+            <div class="game-scene-heading"><span class="game-scene-mark" aria-hidden="true">!</span><span id="game-channel">SIMULAÇÃO</span><span class="game-simulation-label">EXEMPLO FICTÍCIO</span></div>
+            <p id="game-message"></p>
+          </div>
           <h4 id="game-prompt" tabindex="-1"></h4>
           <div class="game-options" id="game-options" role="group" aria-labelledby="game-prompt"></div>
           <div class="game-feedback" id="game-feedback" role="status" aria-live="polite" aria-atomic="true" hidden></div>
@@ -168,11 +172,17 @@
       </div>
       <div class="game-summary" id="game-summary" tabindex="-1" hidden>
         <span class="game-summary-icon" aria-hidden="true">✓</span>
-        <h4>Você concluiu as cinco situações!</h4>
-        <p>Se ficar em dúvida: pare, não compartilhe senhas ou códigos e confirme diretamente com a instituição por um canal oficial.</p>
+        <h4>Missão concluída. Leve estes passos com você.</h4>
+        <p>Se algo parecido acontecer de verdade, pare e confirme por um canal oficial que você mesmo acessou. Não envie senhas ou códigos e não se culpe por ter sido pressionado.</p>
+        <div class="game-summary-guidance"><strong>Se houve uma transferência por Pix:</strong> fale com seu banco imediatamente pelo aplicativo ou canal oficial e pergunte sobre a contestação e o MED. A análise não garante a devolução.</div>
+        <nav class="game-summary-links" aria-label="Próximos passos e fontes oficiais">
+          <a href="seguranca-digital.html#passos-imediatos">Ver roteiro de primeiros cuidados <span aria-hidden="true">→</span></a>
+          <a href="https://www.bcb.gov.br/estabilidadefinanceira/pix-seguranca" target="_blank" rel="noopener noreferrer">Banco Central: segurança no Pix <span aria-hidden="true">↗</span></a>
+          <a href="https://www.gov.br/mj/pt-br/acesso-a-informacao/acoes-e-programas/sofri-um-golpe-e-agora/tive-perdas-financeiras" target="_blank" rel="noopener noreferrer">Ministério da Justiça: tive perdas financeiras <span aria-hidden="true">↗</span></a>
+        </nav>
         <div class="game-summary-actions">
           <a class="button" href="output/pdf/guia-gratuito-contra-golpes.pdf" download>Baixar o guia gratuito <span aria-hidden="true">↓</span></a>
-          <button class="game-restart" id="game-restart" type="button">Jogar novamente</button>
+          <button class="game-restart" id="game-restart" type="button">Recomeçar a missão</button>
         </div>
       </div>
       <noscript><p class="game-noscript">O jogo precisa de JavaScript para funcionar. Você pode baixar o <a href="output/pdf/guia-gratuito-contra-golpes.pdf" download>guia gratuito contra golpes</a> ou pedir a um familiar para habilitar o JavaScript neste navegador.</p></noscript>
@@ -1128,12 +1138,16 @@
   const next = document.getElementById('game-next');
   const progress = document.getElementById('game-progress');
   const progressLabel = document.getElementById('game-progress-label');
+  const channel = document.getElementById('game-channel');
+  const message = document.getElementById('game-message');
   const summary = document.getElementById('game-summary');
   const restart = document.getElementById('game-restart');
-  if (!play || !prompt || !options || !feedback || !next || !progress || !progressLabel || !summary || !restart) return;
+  if (!play || !prompt || !options || !feedback || !next || !progress || !progressLabel || !channel || !message || !summary || !restart) return;
 
   const situations = [
     {
+      channel: 'LIGAÇÃO · SUPOSTA CENTRAL',
+      message: 'A pessoa afirma que sua conta foi invadida e pede um Pix para “proteger o saldo”.',
       question: 'Uma pessoa liga dizendo ser do banco. Ela afirma que sua conta foi invadida e pede um Pix para uma “conta segura”. O que você faz?',
       choices: [
         'Fazer o Pix agora e conferir depois.',
@@ -1144,6 +1158,8 @@
       rethink: 'Essa proposta pede uma transferência sob pressão. Não envie o Pix; encerre o contato e confirme com o banco pelo aplicativo oficial ou número do cartão.'
     },
     {
+      channel: 'MENSAGEM · NOVO NÚMERO',
+      message: 'Um contato com nome e foto conhecidos diz que trocou de número, pede dinheiro com urgência e solicita segredo.',
       question: 'Uma mensagem de um familiar diz que trocou de número, precisa de dinheiro com urgência e pede segredo. Qual é o próximo passo?',
       choices: [
         'Ligar para o familiar pelo número que você já conhece e confirmar o pedido.',
@@ -1154,6 +1170,8 @@
       rethink: 'Uma foto e um nome conhecidos não confirmam quem está escrevendo. Antes de transferir, ligue para o número que você já tinha ou confirme por outro canal conhecido.'
     },
     {
+      channel: 'MENSAGEM · LINK INESPERADO',
+      message: 'Uma mensagem diz que o acesso à conta precisa ser “desbloqueado” por um link.',
       question: 'Chega uma mensagem inesperada com um link para “desbloquear o acesso ao banco”. O que é mais seguro?',
       choices: [
         'Abrir o link porque a mensagem tem o logotipo do banco.',
@@ -1164,6 +1182,8 @@
       rethink: 'O visual de uma mensagem pode ser imitado. Não abra o link inesperado; confira o assunto pelo aplicativo ou site oficial acessado por você.'
     },
     {
+      channel: 'LIGAÇÃO · PEDIDO DE CÓDIGO',
+      message: 'Durante o contato, alguém pede o código de confirmação que acabou de chegar por SMS.',
       question: 'Durante uma ligação, pedem o código de seis números que acabou de chegar por SMS. O que você deve fazer?',
       choices: [
         'Não informar o código e encerrar o contato; se já compartilhou, avisar o banco por canal oficial.',
@@ -1174,6 +1194,8 @@
       rethink: 'Esse código pode permitir acesso à sua conta. Não o informe; encerre a conversa e, se já compartilhou, procure o banco por um canal oficial.'
     },
     {
+      channel: 'PIX · TRANSFERÊNCIA SUSPEITA',
+      message: 'Depois de uma conversa suspeita, você percebe que acabou de transferir dinheiro por Pix.',
       question: 'Você percebe que acabou de fazer um Pix após uma conversa suspeita. O que fazer primeiro?',
       choices: [
         'Esperar alguns dias para ver se a pessoa devolve o valor.',
@@ -1194,6 +1216,8 @@
     progress.value = current + 1;
     progress.setAttribute('aria-valuetext', 'Situação ' + (current + 1) + ' de ' + situations.length);
     progressLabel.textContent = 'Situação ' + (current + 1) + ' de ' + situations.length;
+    channel.textContent = situation.channel;
+    message.textContent = situation.message;
     prompt.textContent = situation.question;
     options.replaceChildren(...situation.choices.map((choice, choiceIndex) => {
       const button = document.createElement('button');
@@ -1207,7 +1231,7 @@
     feedback.className = 'game-feedback';
     feedback.textContent = '';
     next.hidden = true;
-    next.textContent = current === situations.length - 1 ? 'Concluir jogo' : 'Próxima situação';
+    next.textContent = current === situations.length - 1 ? 'Ver próximos passos' : 'Próxima situação';
   }
 
   function chooseAnswer(choiceIndex) {
